@@ -3,10 +3,10 @@
 # Apply at: https://dashboard.render.com/blueprint/new?repo=https://github.com/open-jarvis/OpenJarvis
 services:
   - type: web
-    name: openjarvis-server
+    name: sterling
     runtime: docker
-    plan: free
-    region: oregon
+    plan: starter
+    region: ohio
     dockerfilePath: ./deploy/docker/Dockerfile
     dockerContext: .
     # Override the Dockerfile CMD while preserving its `jarvis` entrypoint.
@@ -18,6 +18,10 @@ services:
     dockerCommand: serve --host 0.0.0.0 --port 10000 --engine cloud --model gpt-4o-mini
     healthCheckPath: /health
     autoDeploy: true
+    disk:
+      name: sterling-data
+      mountPath: /home/openjarvis/.openjarvis
+      sizeGB: 1
     envVars:
       # Force the cloud engine path. The free Render plan has no GPU and the
       # bundled local backends (Ollama/vLLM) cannot run here. The command above
